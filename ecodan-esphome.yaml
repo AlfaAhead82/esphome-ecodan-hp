@@ -23,26 +23,16 @@ packages:
     url: https://github.com/AlfaAhead82/esphome-ecodan-hp
     ref: main
     refresh: always
-    files:
-      - confs/base.yaml
-      - confs/energy.yaml
-      - confs/cpu-monitoring.yaml
-      - confs/request-codes.yaml
-      - confs/auto-adaptive.yaml
-      - confs/esp32.yaml
-      - confs/zone1.yaml
-      - confs/server-control-z1.yaml
-      - confs/ecodan-labels-it.yaml
-      - confs/debug.yaml
-      - confs/led.yaml
+    files: [confs/base.yaml, confs/energy.yaml, confs/cpu-monitoring.yaml, confs/request-codes.yaml, confs/auto-adaptive.yaml, confs/esp32.yaml, confs/zone1.yaml, confs/server-control-z1.yaml, confs/ecodan-labels-it.yaml, confs/debug.yaml, confs/led.yaml]
 
-ethernet:
-  type: LAN8720
-  mdc_pin: GPIO23
-  mdio_pin: GPIO18
-  clk_mode: GPIO0_IN
-  phy_addr: 1
-  power_pin: GPIO16
+# Ethernet commentato: decommenta se vuoi forzare LAN8720 qui (solo se non è già in confs/esp32.yaml)
+# ethernet:
+#   type: LAN8720
+#   mdc_pin: GPIO23
+#   mdio_pin: GPIO18
+#   clk_mode: GPIO0_IN
+#   phy_addr: 1
+#   power_pin: GPIO16
 
 logger:
   level: DEBUG
