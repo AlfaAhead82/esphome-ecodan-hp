@@ -34,6 +34,27 @@ ethernet:
   phy_addr: 1
   power_pin: GPIO16
 
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    version: recommended
+
+uart:
+  id: uart_ecodan
+  rx_pin:
+    number: GPIO5
+    mode:
+      input: true
+      pullup: true
+  tx_pin:
+    number: GPIO17
+    mode:
+      output: true
+  baud_rate: 2400
+  parity: EVEN
+  stop_bits: 1
+
 logger:
   level: DEBUG
   baud_rate: 115200
