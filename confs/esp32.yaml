@@ -1,6 +1,7 @@
 substitutions:
-  uart_rx_pin: 2
-  uart_tx_pin: 1
+  uart_rx_pin: "5"
+  uart_tx_pin: "17"
+  internal_esp_temperature: "Internal ESP Temperature"
 
 esphome:
   name: ${name}
@@ -11,7 +12,6 @@ esp32:
   framework:
     type: esp-idf
     version: recommended
-    # Custom sdkconfig options
     sdkconfig_options:
       COMPILER_OPTIMIZATION_SIZE: y
       CONFIG_FREERTOS_USE_TRACE_FACILITY: y
