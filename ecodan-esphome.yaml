@@ -27,10 +27,10 @@ api:
 #     path: components
 #   components: [ ecodan, optimizer ]
 
-# packages:
+ packages:
 #  base: !include confs/base.yaml # required
 #  req: !include confs/request-codes.yaml 
-#  esp32: !include confs/esp32s3.yaml # esp32.yaml for regular board
+  esp32: !include confs/esp32.yaml # esp32.yaml for regular board
 #  led_status: !include confs/led.yaml
 #  zone1: !include confs/zone1.yaml
 #  svc_z1: !include confs/server-control-z1.yaml
@@ -48,13 +48,13 @@ api:
 #  adaptive: !include confs/auto-adaptive.yaml
 
 external_components:
-  - source: github://gekkekoe/esphome-ecodan-hp@main
+  - source: https://github.com/AlfaAhead82/esphome-ecodan-hp
     components: [ ecodan, optimizer ]
     refresh: always
 
 packages:
   remote_package:
-    url: https://github.com/gekkekoe/esphome-ecodan-hp/
+    url: https://github.com/AlfaAhead82/esphome-ecodan-hp
     ref: main
     refresh: always
     files: [ 
@@ -63,16 +63,17 @@ packages:
             confs/cpu-monitoring.yaml,    # recommended
             confs/request-codes.yaml,   # disable if your unit does not support request codes (service menu)
             confs/auto-adaptive.yaml,    # recommended, define before board def
-            confs/esp32s3.yaml,         # confs/esp32.yaml, for regular board
+            #confs/esp32s3.yaml,          
+            confs/esp32.yaml, #for regular board
             confs/zone1.yaml,
             confs/server-control-z1.yaml,
             ## enable if you want to use zone 2
             #confs/zone2.yaml,
             #confs/server-control-z2.yaml,
             ## enable label language files
-            confs/ecodan-labels-en.yaml,  # English
+            # confs/ecodan-labels-en.yaml,  # English
             # confs/ecodan-labels-nl.yaml,  # Dutch
-            # confs/ecodan-labels-it.yaml,  # Italian
+            confs/ecodan-labels-it.yaml,  # Italian
             # confs/ecodan-labels-fr.yaml,  # French
             # confs/ecodan-labels-de.yaml,  # German
             # confs/ecodan-labels-fi.yaml,  # Finnish
@@ -82,7 +83,7 @@ packages:
             # confs/ecodan-labels-pl.yaml,  # Polish
             # confs/ecodan-labels-sl.yaml,  # Slovenian
             confs/debug.yaml,
-            confs/wifi.yaml,
+            # confs/wifi.yaml,
             confs/led.yaml,
            ]
 
