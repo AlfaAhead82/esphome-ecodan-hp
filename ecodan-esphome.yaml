@@ -49,5 +49,56 @@ web_server:
 
 ecodan:
   id: ecodan_instance
+  uart_id: uart_ecodansubstitutions:
+  name: ecodan-heatpump
+  friendlyName: Ecodan heatpump
+
+http_request:
+  buffer_size_tx: 20248
+
+ota:
+  - platform: esphome
+  - platform: http_request
+  - platform: web_server
+
+api:
+  reboot_timeout: 0s
+
+external_components:
+  - source: github://AlfaAhead82/esphome-ecodan-hp@main
+    components: [ ecodan, optimizer ]
+    refresh: always
+
+packages:
+  remote_package:
+    url: https://github.com/AlfaAhead82/esphome-ecodan-hp
+    ref: main
+    refresh: always
+    files: [confs/base.yaml, confs/energy.yaml, confs/cpu-monitoring.yaml, confs/request-codes.yaml, confs/auto-adaptive.yaml, confs/esp32.yaml, confs/zone1.yaml, confs/server-control-z1.yaml, confs/ecodan-labels-it.yaml, confs/debug.yaml, confs/led.yaml]
+
+# Ethernet commentato: decommenta se vuoi forzare LAN8720 qui (solo se non è già in confs/esp32.yaml)
+# ethernet:
+#   type: LAN8720
+#   mdc_pin: GPIO23
+#   mdio_pin: GPIO18
+#   clk_mode: GPIO0_IN
+#   phy_addr: 1
+#   power_pin: GPIO16
+
+logger:
+  level: DEBUG
+  baud_rate: 115200
+  logs:
+    ecodan.component: WARN
+    ecodan.trace: DEBUG
+    auto_adaptive: DEBUG
+    short_cycle: DEBUG
+
+web_server:
+  port: 80
+  local: true
+
+ecodan:
+  id: ecodan_instance
   uart_id: uart_ecodan
 
