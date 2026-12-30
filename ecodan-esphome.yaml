@@ -2,6 +2,10 @@ substitutions:
   name: ecodan-heatpump
   friendlyName: Ecodan heatpump
 
+esphome:
+  name: ${name}
+  friendly_name: ${friendlyName}
+
 http_request:
   buffer_size_tx: 20248
 
@@ -14,25 +18,39 @@ api:
   reboot_timeout: 0s
 
 external_components:
-    - source: github://AlfaAhead82/esphome-ecodan-hp@main
-      components: [ ecodan, optimizer ]
-      refresh: always
+  - source: github://AlfaAhead82/esphome-ecodan-hp@main
+    components: [ecodan, optimizer]
+    refresh: always
 
 packages:
   remote_package:
     url: https://github.com/AlfaAhead82/esphome-ecodan-hp
     ref: main
     refresh: always
-    files: [confs/base.yaml, confs/energy.yaml, confs/cpu-monitoring.yaml, confs/request-codes.yaml, confs/auto-adaptive.yaml, confs/zone1.yaml, confs/server-control-z1.yaml, confs/ecodan-labels-it.yaml, confs/debug.yaml, confs/led.yaml]
+    files:
+      - confs/base.yaml
+      - confs/energy.yaml
+      - confs/cpu-monitoring.yaml
+      - confs/request-codes.yaml
+      - confs/auto-adaptive.yaml
+      - confs/zone1.yaml
+      - confs/server-control-z1.yaml
+      - confs/ecodan-labels-it.yaml
+      - confs/debug.yaml
+      - confs/led.yaml
 
-# Ethernet commentato: decommenta se vuoi forzare LAN8720 qui (solo se non è già in confs/esp32.yaml)
 ethernet:
   type: LAN8720
   mdc_pin: GPIO23
   mdio_pin: GPIO18
-  clk_mode: GPIO0_IN
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
   phy_addr: 1
-  power_pin: GPIO16
+  manual_ip:
+    static_ip: 192.168.1.140
+    gateway: 192.168.1.1
+    subnet: 255.255.255.0
 
 esp32:
   board: esp32dev
@@ -71,4 +89,3 @@ web_server:
 ecodan:
   id: ecodan_instance
   uart_id: uart_ecodan
-
